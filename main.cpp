@@ -5,6 +5,7 @@ using namespace std;
 void display_board(int (&board)[9][9]);
 void make_move(int (&board)[9][9]);
 bool check_move(int (&board)[9][9], int row, int column, int number);
+void get_move_inputs(int &row, int &column, int &number);
 
 
     // print the soduko to the console
@@ -24,8 +25,7 @@ void display_board(int (&board)[9][9]){
     }
 }
 
-void make_move(int (&board)[9][9]){
-    int row = 0, column = 0, number = 0;
+void get_move_inputs(int &row, int &column, int &number){
     cout<<"Enter a row: ";
     while(row == 0){
         cin>>row;
@@ -50,7 +50,13 @@ void make_move(int (&board)[9][9]){
             number = 0;
         }
     }
-    
+}
+
+void make_move(int (&board)[9][9]){
+    int row = 0, column = 0, number = 0;
+
+    get_move_inputs(row, column, number);
+
     if(board[row-1][column-1] == 0){
         bool valid = check_move(board, row, column, number);
         while(valid == false){
@@ -70,38 +76,18 @@ void make_move(int (&board)[9][9]){
         cout<<"space already ocupied"<<endl;
 
         row = 0, column = 0, number = 0;
-            cout<<"Enter a row: ";
-    while(row == 0){
-        cin>>row;
-        if(row < 1 || row > 9){
-            cout<<"enter valid number from 1 to 9: ";
-            row = 0;
-        }
-    }
-    cout<<"Enter a column: ";
-        while(column == 0){
-        cin>>column;
-        if(column < 1 || column > 9){
-            cout<<"enter valid number from 1 to 9: ";
-            column = 0;
-        }
-    }
-    cout<<"enter a number: "; 
-        while(number == 0){
-        cin>>number;
-        if(number < 1 || number > 9){
-            cout<<"enter valid number from 1 to 9: ";
-            number = 0;
-        }
-    }
+        
+        get_move_inputs(row, column, number);
         bool valid = check_move(board, row, column, number);
         while(valid == false){
             number = 0;
             cout<<"enter another number: ";
-            cin>>number;
-            if(number < 1 || number > 9){
-                cout<<"enter valid number from 1 to 9: ";
-                number = 0;
+            while(number == 0){
+                cin>>number;
+                if(number < 1 || number > 9){
+                    cout<<"enter valid number from 1 to 9: ";
+                    number = 0;
+                }
             }
             valid = check_move(board, row, column, number);
         }
