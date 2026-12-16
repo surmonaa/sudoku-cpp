@@ -103,8 +103,8 @@ void make_move(int (&board)[9][9]){
                 cout<<"enter valid number from 1 to 9: ";
                 number = 0;
             }
+            valid = check_move(board, row, column, number);
         }
-        valid = check_move(board, row, column, number);
     }
 
     display_board(board);
