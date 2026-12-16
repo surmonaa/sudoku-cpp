@@ -55,7 +55,15 @@ void make_move(int (&board)[9][9]){
         bool valid = check_move(board, row, column, number);
         while(valid == false){
             cout<<"enter another number: ";
-            cin>>number;
+            number = 0;
+            while(number == 0){
+                cin>>number;
+                if(number < 1 || number > 9){
+                    cout<<"enter valid number from 1 to 9: ";
+                    number = 0;
+                }
+            }
+
             valid = check_move(board, row, column, number);
         }
     }
