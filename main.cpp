@@ -57,41 +57,27 @@ void make_move(int (&board)[9][9]){
 
     get_move_inputs(row, column, number);
 
-    if(board[row-1][column-1] == 0){
-        bool valid = check_move(board, row, column, number);
-        while(valid == false){
-            cout<<"enter another number: ";
-            number = 0;
-            while(number == 0){
-                cin>>number;
-                if(number < 1 || number > 9){
-                    cout<<"enter valid number from 1 to 9: ";
-                    number = 0;
-                }
-            }
+        while(board[row-1][column-1] != 0){
+            cout<<"cell is ocuppied";
 
-            valid = check_move(board, row, column, number);
-        }
-    }else{
-        cout<<"space already ocupied"<<endl;
-
-        row = 0, column = 0, number = 0;
+             row = 0, column = 0, number = 0;
         
-        get_move_inputs(row, column, number);
+            get_move_inputs(row, column, number);
+        }
         bool valid = check_move(board, row, column, number);
         while(valid == false){
-            number = 0;
             cout<<"enter another number: ";
+            number = 0;
             while(number == 0){
                 cin>>number;
-                if(number < 1 || number > 9){
+                if(number < 1 || number > 9){   
                     cout<<"enter valid number from 1 to 9: ";
-                    number = 0;
+                    number = 0; 
                 }
             }
+
             valid = check_move(board, row, column, number);
         }
-    }
 
     display_board(board);
 }
