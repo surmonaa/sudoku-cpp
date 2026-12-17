@@ -58,7 +58,7 @@ void make_move(int (&board)[9][9]){
     get_move_inputs(row, column, number);
 
         while(board[row-1][column-1] != 0){
-            cout<<"cell is ocuppied";
+            cout<<"cell is ocuppied"<<endl;
 
              row = 0, column = 0, number = 0;
         
@@ -135,9 +135,10 @@ int main() {
     };
 
     display_board(board); 
-    make_move(board);
 
-    
+    while(true){
+        make_move(board);
+    }
     
 
     system("pause");
