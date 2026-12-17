@@ -6,7 +6,7 @@ void display_board(int (&board)[9][9]);
 void make_move(int (&board)[9][9]);
 bool check_move(int (&board)[9][9], int row, int column, int number);
 void get_move_inputs(int &row, int &column, int &number);
-
+bool check_win(int (&board)[9][9]);
 
     // print the soduko to the console
 
@@ -23,6 +23,17 @@ void display_board(int (&board)[9][9]){
         }
             cout<<endl;
     }
+}
+
+bool check_win(int (&board)[9][9]){
+    for(int i=0; i<9; i++){
+        for(int j=0; j<9; j++){
+            if(board[i][j] == 0){
+                return false;
+            }
+        }
+    }
+    return true;
 }
 
 void get_move_inputs(int &row, int &column, int &number){
@@ -136,7 +147,7 @@ int main() {
 
     display_board(board); 
 
-    while(true){
+    while(!check_win(board)){
         make_move(board);
     }
     
