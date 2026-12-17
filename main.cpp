@@ -105,7 +105,25 @@ bool check_move(int (&board)[9][9], int row, int column, int number){
             cout<<"wrong move"<<endl;
             valid = false;
         }
-    } 
+    }
+    
+    //3x3 check
+    int box_start_row = (row / 3) * 3;
+    int box_start_column = (column / 3) * 3;
+
+    for(int i=0; i<3; i++){
+        for(int j=0; j<3; j++){
+            int actual_row = i + box_start_row;
+            int actual_column = j + box_start_column;
+        if(board[actual_row][actual_column] == number){
+            cout<<"wrong_move";
+            valid = false;
+        }
+        }
+    }
+
+
+
     if(valid == true){
         board[row][column] = number;
         return true;
