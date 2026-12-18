@@ -3,12 +3,13 @@ using namespace std;
 
     // Function declarations
 void display_board(int (&board)[9][9]);
-void make_move(int (&board)[9][9]);
+void make_move(int (&board)[9][9], int &mistake);
 bool check_move(int (&board)[9][9], int row, int column, int number);
 void get_move_inputs(int &row, int &column, int &number);
 bool check_win(int (&board)[9][9]);
-
+bool check_lose(int mistake);
     // print the soduko to the console
+
 
 void display_board(int (&board)[9][9]){
     for(int i=0; i<9; i++){
@@ -35,6 +36,14 @@ bool check_win(int (&board)[9][9]){
     }
     return true;
 }
+
+bool check_lose(int mistake){
+    if(mistake >= 3){
+        cout<<"you lost!"<<endl;
+        return true;
+    }
+    return false;
+}  
 
 void get_move_inputs(int &row, int &column, int &number){
     cout<<"Enter a row: ";
@@ -63,7 +72,7 @@ void get_move_inputs(int &row, int &column, int &number){
     }
 }
 
-void make_move(int (&board)[9][9]){
+void make_move(int (&board)[9][9], int &mistake){
     int row = 0, column = 0, number = 0;
 
     get_move_inputs(row, column, number);
@@ -76,6 +85,9 @@ void make_move(int (&board)[9][9]){
             get_move_inputs(row, column, number);
         }
         bool valid = check_move(board, row, column, number);
+        if(valid == false){
+            mistake += 1;
+        }
         while(valid == false){
             cout<<"enter another number: ";
             number = 0;
@@ -88,6 +100,9 @@ void make_move(int (&board)[9][9]){
             }
 
             valid = check_move(board, row, column, number);
+            if(valid == false){
+                mistake += 1;
+            }
         }
 
     display_board(board);
@@ -107,15 +122,17 @@ bool check_move(int (&board)[9][9], int row, int column, int number){
     //3x3 check
     int box_start_row = (row / 3) * 3;
     int box_start_column = (column / 3) * 3;
-
-    for(int i=0; i<3; i++){
-        for(int j=0; j<3; j++){
-            int actual_row = i + box_start_row;
-            int actual_column = j + box_start_column;
-        if(board[actual_row][actual_column] == number){
-            cout<<"wrong_move";
-            valid = false;
-        }
+    
+    if(valid == true){
+        for(int i=0; i<3; i++){
+            for(int j=0; j<3; j++){
+                int actual_row = i + box_start_row;
+                int actual_column = j + box_start_column;
+                if(board[actual_row][actual_column] == number){
+                    cout<<"wrong move"<<endl;
+                    valid = false;
+                }
+            }
         }
     }
 
@@ -130,7 +147,9 @@ bool check_move(int (&board)[9][9], int row, int column, int number){
 
 
 int main() {
-    
+
+    int mistake = 0;
+
     //initialize the soduko board
     
     int board[9][9] = {
@@ -147,12 +166,13 @@ int main() {
 
     display_board(board); 
 
-    while(!check_win(board)){
-        make_move(board);
+    while(!check_lose(mistake)){
+        if(check_win(board)){
+            cout<<"you win!"<<endl;
+            break;
+        }
+        make_move(board, mistake);
     }
-    
-
     system("pause");
     return 0;
 }
-
